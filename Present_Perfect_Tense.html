@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Time Bridge Lab — Present Perfect Tense</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F1E4;
+    --paper-dim:#EDE6D3;
+    --ink:#1C2B28;
+    --ink-soft:#4A5A56;
+    --teal:#1B4B43;
+    --teal-light:#2E6E62;
+    --teal-glow:#3E9484;
+    --brass:#D4A24E;
+    --brass-light:#E8C079;
+    --coral:#E0654F;
+    --sky:#7FB7BE;
+    --good:#4C9A6A;
+    --line: rgba(28,43,40,0.14);
+    --shadow: 0 10px 30px rgba(27,75,67,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  ::selection{background:var(--brass-light); color:var(--teal);}
+
+  /* subtle paper grain */
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(27,75,67,0.03) 0, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(212,162,78,0.05) 0, transparent 45%);
+    z-index:0;
+  }
+
+  /* ============ HEADER ============ */
+  header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(246,241,228,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px;
+    gap:20px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand-badge{
+    width:42px; height:42px; border-radius:10px;
+    background:linear-gradient(145deg, var(--teal), var(--teal-light));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: var(--shadow);
+    flex-shrink:0;
+  }
+  .brand-badge svg{width:24px; height:24px;}
+  .brand-text .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:10px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--teal-light); font-weight:600;
+  }
+  .brand-text .title{font-family:'Fraunces',serif; font-weight:700; font-size:17px; line-height:1.1;}
+
+  nav{display:flex; gap:4px; flex-wrap:wrap;}
+  nav a{
+    font-size:13px; font-weight:600; text-decoration:none;
+    color:var(--ink-soft); padding:8px 12px; border-radius:20px;
+    transition:all .25s ease;
+    white-space:nowrap;
+  }
+  nav a:hover{background:var(--paper-dim); color:var(--teal);}
+  nav a.active{background:var(--teal); color:var(--paper);}
+
+  .progress-track{
+    height:3px; background:var(--line); width:100%;
+  }
+  .progress-fill{
+    height:100%; width:0%; background:linear-gradient(90deg,var(--brass),var(--teal-glow));
+    transition:width .1s linear;
+  }
+
+  section{position:relative; z-index:1; padding:80px 28px;}
+  .wrap{max-width:1100px; margin:0 auto;}
+  .section-label{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--brass); font-weight:600; margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-label::before{content:""; width:26px; height:1px; background:var(--brass);}
+  h2.section-title{font-size:clamp(26px,3.6vw,40px); margin-bottom:18px;}
+  .lede{font-size:17px; color:var(--ink-soft); max-width:640px; line-height:1.65;}
+
+  /* ============ HERO ============ */
+  .hero{
+    padding:70px 28px 40px;
+    background:
+      radial-gradient(ellipse at top right, rgba(212,162,78,0.16), transparent 55%),
+      radial-gradient(ellipse at bottom left, rgba(27,75,67,0.10), transparent 55%);
+  }
+  .hero-grid{
+    max-width:1100px; margin:0 auto;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:center;
+  }
+  .hero h1{font-size:clamp(34px,5vw,54px); line-height:1.06; margin-bottom:18px;}
+  .hero h1 em{font-style:italic; color:var(--teal); position:relative;}
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px;
+  }
+  .chip{
+    font-size:12px; font-weight:600; padding:6px 13px; border-radius:20px;
+    background:var(--paper-dim); border:1px solid var(--line); color:var(--ink-soft);
+  }
+  .chip.brass{background:var(--brass); color:var(--teal); border-color:var(--brass);}
+  .hero p.lede{font-size:16.5px; margin-bottom:26px;}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:14.5px;
+    padding:13px 24px; border-radius:12px; border:none; cursor:pointer;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{background:var(--teal); color:var(--paper); box-shadow:0 8px 20px rgba(27,75,67,0.3);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(27,75,67,0.38);}
+  .btn-ghost{background:transparent; color:var(--teal); border:1.5px solid var(--teal);}
+  .btn-ghost:hover{background:var(--teal); color:var(--paper);}
+  .btn-brass{background:var(--brass); color:var(--teal);}
+  .btn-brass:hover{background:var(--brass-light);}
+  .btn:disabled{opacity:0.45; cursor:not-allowed;}
+
+  /* Hero bridge signature */
+  .bridge-stage{
+    position:relative; height:300px;
+    background:var(--teal);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow: var(--shadow);
+  }
+  .bridge-stage svg{width:100%; height:100%; display:block;}
+  .island-label{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; letter-spacing:0.08em;
+    fill: var(--paper);
+  }
+
+  /* ============ APERSEPSI CARDS ============ */
+  .think-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px;}
+  .think-card{
+    background:#fff; border-radius:16px; padding:24px; border:1px solid var(--line);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .think-card:hover{transform:translateY(-4px); box-shadow:var(--shadow);}
+  .think-card .q-mark{
+    font-family:'Fraunces',serif; font-size:34px; color:var(--brass); line-height:1; margin-bottom:10px;
+  }
+  .think-card p{font-size:14.5px; color:var(--ink-soft); line-height:1.55; margin:0;}
+  .think-card .place{font-weight:700; color:var(--teal);}
+
+  /* ============ TUJUAN ============ */
+  .goal-list{display:flex; flex-direction:column; gap:12px; margin-top:30px;}
+  .goal-item{
+    display:grid; grid-template-columns:56px 1fr; gap:18px; align-items:flex-start;
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 22px;
+  }
+  .goal-letter{
+    font-family:'Fraunces',serif; font-weight:700; font-size:22px; color:var(--teal);
+    background:var(--paper-dim); border-radius:10px; width:56px; height:56px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .goal-item h3{font-size:15.5px; color:var(--teal); margin-bottom:5px;}
+  .goal-item p{margin:0; font-size:14.5px; color:var(--ink-soft); line-height:1.55;}
+
+  /* ============ MATERI ============ */
+  .formula-card{
+    background:var(--teal); color:var(--paper); border-radius:20px; padding:40px;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px;
+    margin:34px 0; box-shadow:var(--shadow);
+  }
+  .formula-piece{
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:clamp(15px,2.2vw,22px);
+    padding:14px 20px; border-radius:12px; background:rgba(246,241,228,0.08);
+    border:1px solid rgba(246,241,228,0.25);
+    text-align:center;
+  }
+  .formula-piece small{display:block; font-family:'Inter',sans-serif; font-size:10.5px; opacity:0.7; margin-top:4px; font-weight:500;}
+  .formula-plus{opacity:0.5; font-size:20px;}
+
+  .vials{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:14px; margin-top:30px;}
+  .vial{
+    background:#fff; border:1px solid var(--line); border-radius:14px 14px 8px 8px;
+    padding:0; cursor:pointer; text-align:center; overflow:hidden;
+    transition:transform .2s ease;
+    position:relative;
+  }
+  .vial:hover{transform:translateY(-4px);}
+  .vial .liquid{
+    height:10px; background:linear-gradient(90deg,var(--sky),var(--teal-glow));
+  }
+  .vial .word{padding:16px 10px 14px; font-weight:700; color:var(--teal); font-size:14.5px;}
+  .vial-detail{
+    display:none; grid-column:1/-1; background:#fff; border:1px solid var(--line);
+    border-radius:14px; padding:20px 24px; margin-top:4px; font-size:14.5px; color:var(--ink-soft);
+  }
+  .vial-detail.show{display:block;}
+  .vial-detail b{color:var(--teal);}
+
+  /* ============ DIALOGUE ============ */
+  .dialogue-box{
+    background:#fff; border-radius:20px; padding:30px; border:1px solid var(--line);
+    margin-top:30px; box-shadow:var(--shadow);
+  }
+  .chat-row{display:flex; gap:12px; margin-bottom:16px; align-items:flex-end;}
+  .chat-row.right{flex-direction:row-reverse;}
+  .avatar{
+    width:38px; height:38px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; color:#fff; font-size:14px;
+  }
+  .avatar.a{background:var(--teal);}
+  .avatar.b{background:var(--coral);}
+  .bubble{
+    max-width:70%; padding:12px 17px; border-radius:16px; font-size:14.5px; line-height:1.5;
+    background:var(--paper-dim); position:relative;
+  }
+  .chat-row.right .bubble{background:var(--teal); color:var(--paper);}
+  .bubble .name{display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; opacity:0.6; margin-bottom:4px;}
+  .bubble mark{background:var(--brass-light); color:var(--teal); padding:1px 4px; border-radius:4px; font-weight:700;}
+  .chat-row.right .bubble mark{background:rgba(246,241,228,0.9);}
+
+  /* ============ LAB / SIMULATION ============ */
+  .lab-panel{
+    background:#fff; border:1px solid var(--line); border-radius:20px; padding:34px;
+    margin-top:30px; box-shadow:var(--shadow);
+  }
+  .lab-controls{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:26px;}
+  .field label{
+    display:block; font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--teal-light); font-weight:600; margin-bottom:7px;
+  }
+  select, input[type=text]{
+    width:100%; padding:12px 14px; border-radius:10px; border:1.5px solid var(--line);
+    font-family:'Inter',sans-serif; font-size:14.5px; background:var(--paper); color:var(--ink);
+    outline:none; transition:border-color .2s ease;
+  }
+  select:focus, input[type=text]:focus{border-color:var(--teal-glow);}
+
+  .bridge-build-stage{
+    position:relative; background:var(--teal); border-radius:16px; padding:20px; min-height:170px;
+    display:flex; align-items:center; justify-content:center; overflow:hidden; margin-bottom:20px;
+  }
+  #sentenceOutput{
+    font-family:'IBM Plex Mono',monospace; font-size:clamp(15px,2.4vw,20px); color:var(--paper);
+    text-align:center; padding:16px 24px; font-weight:600; letter-spacing:0.01em;
+  }
+  .challenge-box{
+    background:var(--paper-dim); border-left:4px solid var(--brass); border-radius:0 12px 12px 0;
+    padding:16px 20px; font-size:14.5px; margin-bottom:20px;
+  }
+  .feedback-msg{
+    margin-top:16px; padding:14px 18px; border-radius:12px; font-size:14.5px; font-weight:600;
+    display:none;
+  }
+  .feedback-msg.ok{display:block; background:rgba(76,154,106,0.14); color:var(--good);}
+  .feedback-msg.no{display:block; background:rgba(224,101,79,0.14); color:var(--coral);}
+
+  /* ============ GUIDED PRACTICE ============ */
+  .practice-item{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 24px; margin-bottom:14px;
+  }
+  .practice-item .ptxt{font-size:15px; line-height:1.7; margin-bottom:12px;}
+  .practice-item input[type=text]{max-width:220px; display:inline-block; margin:0 6px;}
+  .practice-item .check-row{display:flex; align-items:center; gap:12px;}
+  .practice-item .explain{
+    font-size:13.5px; color:var(--ink-soft); margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);
+    display:none;
+  }
+  .practice-item .explain.show{display:block;}
+  .small-btn{
+    font-size:12.5px; font-weight:700; padding:8px 16px; border-radius:9px; border:1.5px solid var(--teal);
+    background:transparent; color:var(--teal); cursor:pointer;
+  }
+  .small-btn:hover{background:var(--teal); color:var(--paper);}
+
+  /* ============ QUIZ ============ */
+  .quiz-shell{
+    background:#fff; border:1px solid var(--line); border-radius:22px; padding:36px;
+    margin-top:30px; box-shadow:var(--shadow); position:relative;
+  }
+  .quiz-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; flex-wrap:wrap; gap:12px;}
+  .quiz-progress-text{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--teal-light); font-weight:600;}
+  .quiz-bar{height:6px; background:var(--paper-dim); border-radius:6px; overflow:hidden; width:100%; margin-bottom:26px;}
+  .quiz-bar-fill{height:100%; background:linear-gradient(90deg,var(--brass),var(--teal-glow)); width:10%; transition:width .35s ease;}
+  .qtype-tag{
+    font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.1em;
+    background:var(--paper-dim); color:var(--teal); padding:5px 11px; border-radius:20px; font-weight:700;
+  }
+  .quiz-q{font-size:19px; font-weight:700; margin:16px 0 20px; line-height:1.5; font-family:'Fraunces',serif;}
+  .opt-list{display:flex; flex-direction:column; gap:10px;}
+  .opt{
+    text-align:left; padding:14px 18px; border-radius:12px; border:1.5px solid var(--line);
+    background:var(--paper); cursor:pointer; font-size:14.5px; font-family:'Inter',sans-serif;
+    transition:all .2s ease; display:flex; align-items:center; gap:12px;
+  }
+  .opt:hover{border-color:var(--teal-glow); background:var(--paper-dim);}
+  .opt.selected{border-color:var(--teal); background:var(--paper-dim);}
+  .opt.correct{border-color:var(--good); background:rgba(76,154,106,0.13); color:var(--good); font-weight:700;}
+  .opt.wrong{border-color:var(--coral); background:rgba(224,101,79,0.13); color:var(--coral); font-weight:700;}
+  .opt-letter{
+    width:26px; height:26px; border-radius:50%; background:var(--paper-dim); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12.5px; color:var(--teal);
+  }
+  .opt.correct .opt-letter{background:var(--good); color:#fff;}
+  .opt.wrong .opt-letter{background:var(--coral); color:#fff;}
+
+  .drag-words{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; min-height:46px; padding:14px; background:var(--paper-dim); border-radius:12px;}
+  .drag-word{
+    padding:9px 15px; background:#fff; border:1.5px solid var(--teal); color:var(--teal); border-radius:9px;
+    cursor:grab; font-weight:600; font-size:14px; user-select:none;
+  }
+  .drag-word.used{opacity:0.35; cursor:not-allowed;}
+  .drop-zone{
+    min-height:56px; border:2px dashed var(--line); border-radius:12px; padding:12px;
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:16px; background:var(--paper);
+  }
+  .drop-zone.dragover{border-color:var(--brass); background:var(--paper-dim);}
+  .drop-word{
+    padding:9px 15px; background:var(--teal); color:var(--paper); border-radius:9px; font-weight:600; font-size:14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .drop-word button{background:none; border:none; color:var(--paper); opacity:0.6; cursor:pointer; font-size:13px;}
+
+  .match-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .match-col{display:flex; flex-direction:column; gap:10px;}
+  .match-item{
+    padding:12px 16px; border:1.5px solid var(--line); border-radius:10px; cursor:pointer; font-size:14.5px;
+    background:var(--paper); font-weight:600; transition:all .2s ease;
+  }
+  .match-item.picked{border-color:var(--teal); background:var(--paper-dim);}
+  .match-item.matched{border-color:var(--good); background:rgba(76,154,106,0.13); color:var(--good); cursor:default;}
+  .match-item.wrongflash{border-color:var(--coral); background:rgba(224,101,79,0.13);}
+
+  .seq-list{display:flex; flex-direction:column; gap:10px;}
+  .seq-item{
+    display:flex; align-items:center; gap:14px; padding:12px 16px; background:var(--paper);
+    border:1.5px solid var(--line); border-radius:10px; cursor:grab; font-size:14.5px;
+  }
+  .seq-item .seq-handle{font-family:'IBM Plex Mono',monospace; color:var(--brass); font-weight:700;}
+
+  .quiz-nav{display:flex; justify-content:space-between; align-items:center; margin-top:26px;}
+
+  .quiz-result{display:none; text-align:center; padding:20px 0;}
+  .quiz-result.show{display:block;}
+  .score-ring{
+    width:150px; height:150px; margin:0 auto 20px; position:relative;
+  }
+  .score-ring svg{transform:rotate(-90deg);}
+  .score-ring .score-text{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; font-size:32px; color:var(--teal);
+  }
+
+  /* ============ REFLECTION / CONCLUSION ============ */
+  .summary-cols{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:30px;}
+  .summary-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px;}
+  .summary-card h3{font-size:15px; color:var(--teal); margin-bottom:12px;}
+  .summary-card ul{margin:0; padding-left:18px; font-size:14.5px; color:var(--ink-soft); line-height:1.8;}
+
+  .concept-map{background:#fff; border:1px solid var(--line); border-radius:20px; padding:20px; margin-top:26px;}
+
+  .self-assess{display:flex; flex-direction:column; gap:16px; margin-top:24px;}
+  .sa-row{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  .sa-row span{font-size:14.5px; font-weight:600; min-width:260px;}
+  .sa-scale{display:flex; gap:6px;}
+  .sa-dot{
+    width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line); background:var(--paper);
+    cursor:pointer; font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:13px; color:var(--ink-soft);
+  }
+  .sa-dot.active{background:var(--teal); color:var(--paper); border-color:var(--teal);}
+  textarea{
+    width:100%; min-height:90px; border-radius:12px; border:1.5px solid var(--line); padding:14px;
+    font-family:'Inter',sans-serif; font-size:14.5px; resize:vertical; background:var(--paper); color:var(--ink); outline:none;
+  }
+  textarea:focus{border-color:var(--teal-glow);}
+
+  .next-card{
+    margin-top:30px; background:linear-gradient(135deg,var(--teal),var(--teal-light)); color:var(--paper);
+    border-radius:20px; padding:30px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap;
+  }
+  .next-card h3{font-size:19px; margin-bottom:6px;}
+  .next-card p{margin:0; font-size:14px; opacity:0.85; max-width:420px;}
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:var(--teal); color:var(--paper); padding:44px 28px 30px; margin-top:20px;
+  }
+  .foot-inner{max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;}
+  .foot-inner .school{font-family:'Fraunces',serif; font-size:18px; margin-bottom:6px;}
+  .foot-inner .meta{font-size:13px; opacity:0.75; line-height:1.7;}
+  .foot-badge{font-family:'IBM Plex Mono',monospace; font-size:11px; opacity:0.6; letter-spacing:0.06em;}
+
+  @media (max-width: 880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .think-grid{grid-template-columns:1fr;}
+    .lab-controls{grid-template-columns:1fr 1fr;}
+    .summary-cols{grid-template-columns:1fr;}
+    .match-grid{grid-template-columns:1fr;}
+    nav{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="scrollProgress"></div></div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 18 L10 10 L14 13 L20 6" stroke="#F6F1E4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="6" r="2" fill="#D4A24E"/></svg>
+      </div>
+      <div class="brand-text">
+        <div class="eyebrow">Virtual Experiment Lab</div>
+        <div class="title">The Time Bridge</div>
+      </div>
+    </div>
+    <nav id="mainNav">
+      <a href="#apersepsi">Mulai</a>
+      <a href="#tujuan">Tujuan</a>
+      <a href="#materi">Materi</a>
+      <a href="#dialog">Dialog</a>
+      <a href="#lab">Eksperimen</a>
+      <a href="#latihan">Latihan</a>
+      <a href="#kuis">Kuis</a>
+      <a href="#simpulan">Refleksi</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <div class="section-label">Simulasi &amp; Eksperimen Virtual · Bahasa Inggris</div>
+      <h1>Membangun <em>jembatan waktu</em> dari masa lalu menuju sekarang.</h1>
+      <div class="hero-meta">
+        <span class="chip brass">Kelas 9 · Semester 1</span>
+        <span class="chip">Present Perfect Tense</span>
+        <span class="chip">Tingkat: Sedang</span>
+      </div>
+      <p class="lede">Setiap kali kamu berkata <em>"aku sudah pernah..."</em> atau <em>"dia baru saja..."</em>, sebenarnya kamu sedang membangun jembatan antara kejadian di masa lalu dan keadaan sekarang. Di laboratorium ini, kamu akan bereksperimen langsung dengan jembatan itu — menyusun rumus, menguji kalimat, dan menemukan pola <strong>Present Perfect Tense</strong> sendiri.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" onclick="document.getElementById('apersepsi').scrollIntoView({behavior:'smooth'})">Mulai Eksperimen →</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('tujuan').scrollIntoView({behavior:'smooth'})">Lihat Tujuan Belajar</button>
+      </div>
+    </div>
+    <div class="bridge-stage">
+      <svg viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet">
+        <!-- sky -->
+        <rect width="420" height="300" fill="#1B4B43"/>
+        <circle cx="360" cy="45" r="26" fill="#D4A24E" opacity="0.9"/>
+        <circle cx="360" cy="45" r="40" fill="#D4A24E" opacity="0.12"/>
+        <!-- past island -->
+        <path d="M0 200 L70 170 L110 210 L60 260 L0 260 Z" fill="#14352F"/>
+        <text x="20" y="195" class="island-label">MASA LALU</text>
+        <!-- now island -->
+        <path d="M420 200 L350 165 L305 205 L360 255 L420 255 Z" fill="#2E6E62"/>
+        <text x="335" y="195" class="island-label" text-anchor="end">SEKARANG</text>
+        <!-- bridge -->
+        <g id="bridgePlanks">
+          <line x1="105" y1="215" x2="310" y2="200" stroke="#D4A24E" stroke-width="4" stroke-dasharray="14 10"/>
+        </g>
+        <rect x="150" y="188" width="120" height="26" rx="13" fill="#D4A24E"/>
+        <text x="210" y="205" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" font-weight="700" fill="#1B4B43">HAVE / HAS</text>
+        <!-- traveler -->
+        <circle id="traveler" cx="120" cy="205" r="9" fill="#F6F1E4">
+          <animateMotion dur="4s" repeatCount="indefinite" path="M0 0 L190 -12" />
+        </circle>
+        <!-- water shimmer -->
+        <line x1="0" y1="270" x2="420" y2="270" stroke="#3E9484" stroke-width="1" opacity="0.4"/>
+        <line x1="0" y1="280" x2="420" y2="280" stroke="#3E9484" stroke-width="1" opacity="0.25"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APERSEPSI ============ -->
+<section id="apersepsi">
+  <div class="wrap">
+    <div class="section-label">01 · Apersepsi &amp; Motivasi</div>
+    <h2 class="section-title">Pernahkah kamu mengalami hal ini?</h2>
+    <p class="lede">Sebelum masuk ke rumus, mari hubungkan dulu dengan pengalamanmu sendiri. Klik setiap kartu dan bayangkan jawabanmu — tidak ada jawaban salah di sini.</p>
+    <div class="think-grid">
+      <div class="think-card">
+        <div class="q-mark">?</div>
+        <p><strong>Have you ever</strong> hiked up to <span class="place">Bukit Panguk Kediwung</span> to watch the sunrise over the clouds?</p>
+      </div>
+      <div class="think-card">
+        <div class="q-mark">?</div>
+        <p><strong>Has your family ever</strong> planted a tree together at <span class="place">Hutan Pinus Mangunan</span>?</p>
+      </div>
+      <div class="think-card">
+        <div class="q-mark">?</div>
+        <p><strong>Have you just</strong> finished learning a new <span class="place">batik Bantul</span> pattern this week?</p>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:26px;">Kalimat-kalimat di atas menghubungkan sesuatu yang terjadi <strong>di masa lalu</strong> dengan pengaruhnya <strong>pada masa sekarang</strong> — itulah inti dari Present Perfect Tense.</p>
+  </div>
+</section>
+
+<!-- ============ TUJUAN ============ -->
+<section id="tujuan" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="section-label">02 · Tujuan Pembelajaran</div>
+    <h2 class="section-title">Setelah eksperimen ini, kamu mampu:</h2>
+    <div class="goal-list">
+      <div class="goal-item">
+        <div class="goal-letter">S</div>
+        <div><h3>Specific — Mengidentifikasi pola</h3><p>Mengidentifikasi struktur kalimat Present Perfect Tense (S + have/has + Verb 3) dalam teks dan dialog berbahasa Inggris dengan tepat.</p></div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-letter">M</div>
+        <div><h3>Measurable — Menyusun &amp; menjawab</h3><p>Menyusun minimal 5 kalimat Present Perfect Tense yang benar dan menjawab 8 dari 10 soal kuis interaktif dengan tepat.</p></div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-letter">A</div>
+        <div><h3>Achievable — Bertahap dengan scaffolding</h3><p>Melalui simulasi jembatan waktu, latihan terbimbing, dan umpan balik langsung, sehingga pola kalimat dikuasai selangkah demi selangkah.</p></div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-letter">R</div>
+        <div><h3>Relevant — Konteks kehidupan nyata</h3><p>Menggunakan Present Perfect Tense untuk menceritakan pengalaman pribadi di lingkungan Dlingo dan Yogyakarta secara lisan maupun tertulis.</p></div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-letter">T</div>
+        <div><h3>Time-bound — Satu pertemuan</h3><p>Dicapai dalam satu pertemuan (2 x 40 menit) melalui simulasi, latihan terbimbing, dan evaluasi mandiri di kelas.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MATERI ============ -->
+<section id="materi">
+  <div class="wrap">
+    <div class="section-label">03 · Penyajian Materi</div>
+    <h2 class="section-title">Rumus jembatan: menghubungkan dua sisi waktu</h2>
+    <p class="lede">Present Perfect Tense dibentuk dengan menggabungkan <strong>have/has</strong> sebagai "penopang jembatan" dan <strong>Verb 3 (Past Participle)</strong> sebagai "kejadian" yang dibawa dari masa lalu ke masa sekarang.</p>
+
+    <div class="formula-card">
+      <div class="formula-piece">S<small>I / You / We / They / He / She / It</small></div>
+      <div class="formula-plus">+</div>
+      <div class="formula-piece">have / has<small>has → he, she, it</small></div>
+      <div class="formula-plus">+</div>
+      <div class="formula-piece">V3<small>past participle</small></div>
+    </div>
+
+    <p class="lede" style="margin-bottom:6px;"><strong>Contoh:</strong> <span class="mono">She <u>has</u> <u>visited</u> Borobudur three times.</span></p>
+    <p class="lede">Klik setiap botol reagen di bawah untuk melihat bagaimana "kata sinyal waktu" mengubah makna kalimat.</p>
+
+    <div class="vials" id="vialsWrap">
+      <div class="vial" data-vial="already"><div class="liquid"></div><div class="word">already</div></div>
+      <div class="vial" data-vial="just"><div class="liquid"></div><div class="word">just</div></div>
+      <div class="vial" data-vial="yet"><div class="liquid"></div><div class="word">yet</div></div>
+      <div class="vial" data-vial="since"><div class="liquid"></div><div class="word">since</div></div>
+      <div class="vial" data-vial="for"><div class="liquid"></div><div class="word">for</div></div>
+      <div class="vial" data-vial="ever"><div class="liquid"></div><div class="word">ever / never</div></div>
+      <div class="vial-detail" id="vialDetail"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIALOG ============ -->
+<section id="dialog" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="section-label">Contoh Penggunaan · Dialog</div>
+    <h2 class="section-title">Percakapan di Hutan Pinus Mangunan</h2>
+    <p class="lede">Baca dialog antara Dimas dan Sari sepulang study tour. Perhatikan bagian yang ditandai — semuanya menggunakan pola Present Perfect Tense.</p>
+    <div class="dialogue-box">
+      <div class="chat-row"><div class="avatar a">D</div><div class="bubble"><span class="name">Dimas</span>Sari, <mark>have you ever climbed</mark> the pine forest lookout tower?</div></div>
+      <div class="chat-row right"><div class="avatar b">S</div><div class="bubble"><span class="name">Sari</span>Yes! I <mark>have already climbed</mark> it twice this year. The view is amazing.</div></div>
+      <div class="chat-row"><div class="avatar a">D</div><div class="bubble"><span class="name">Dimas</span>Wow. I <mark>haven't visited</mark> it yet. My family <mark>has lived</mark> in Dlingo for ten years, but we've never gone there!</div></div>
+      <div class="chat-row right"><div class="avatar b">S</div><div class="bubble"><span class="name">Sari</span>You should go! Actually, they <mark>have just built</mark> a new photo spot since last month.</div></div>
+      <div class="chat-row"><div class="avatar a">D</div><div class="bubble"><span class="name">Dimas</span>That's great news. I <mark>have never seen</mark> the sunrise from up there. Let's go this weekend!</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAB / SIMULATION ============ -->
+<section id="lab">
+  <div class="wrap">
+    <div class="section-label">04 · Aktivitas Interaktif</div>
+    <h2 class="section-title">Eksperimen: Bangun Jembatan Kalimatmu Sendiri</h2>
+    <p class="lede">Pilih subjek, kata kerja, dan kata sinyal waktu untuk membangun kalimat Present Perfect Tense. Cocokkan dengan tantangan di bawah, lalu tekan <strong>"Uji Jembatan"</strong> untuk melihat apakah jembatanmu kokoh!</p>
+
+    <div class="lab-panel">
+      <div class="challenge-box" id="challengeBox">Tantangan #1: Buatlah kalimat yang bermakna <strong>"Rina sudah mengunjungi Malioboro."</strong></div>
+
+      <div class="lab-controls">
+        <div class="field">
+          <label>Subjek</label>
+          <select id="subjSel">
+            <option value="I">I</option>
+            <option value="You">You</option>
+            <option value="We">We</option>
+            <option value="They">They</option>
+            <option value="He">He</option>
+            <option value="She" selected>She</option>
+            <option value="It">It</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kata Kerja (V3)</label>
+          <select id="verbSel">
+            <option value="visited" data-base="visit">visited (visit)</option>
+            <option value="tried" data-base="try">tried (try)</option>
+            <option value="finished" data-base="finish">finished (finish)</option>
+            <option value="written" data-base="write">written (write)</option>
+            <option value="eaten" data-base="eat">eaten (eat)</option>
+            <option value="seen" data-base="see">seen (see)</option>
+            <option value="made" data-base="make">made (make)</option>
+            <option value="gone" data-base="go">gone (go)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Objek / Konteks</label>
+          <select id="objSel">
+            <option value="Malioboro">Malioboro</option>
+            <option value="Borobudur Temple">Borobudur Temple</option>
+            <option value="the batik pattern">the batik pattern</option>
+            <option value="her homework">her homework</option>
+            <option value="that movie">that movie</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Kata Sinyal (opsional)</label>
+          <select id="signalSel">
+            <option value="">— tanpa sinyal —</option>
+            <option value="already">already</option>
+            <option value="just">just</option>
+            <option value="yet">yet (negatif/tanya)</option>
+            <option value="since 2023">since 2023</option>
+            <option value="for two years">for two years</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bridge-build-stage">
+        <div id="sentenceOutput">She + has + visited + Malioboro</div>
+      </div>
+
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="testBridge()">Uji Jembatan 🧪</button>
+        <button class="btn btn-ghost" onclick="nextChallenge()">Tantangan Berikutnya →</button>
+      </div>
+      <div class="feedback-msg" id="labFeedback"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LATIHAN TERBIMBING ============ -->
+<section id="latihan" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="section-label">05 · Latihan Terbimbing</div>
+    <h2 class="section-title">Lengkapi kalimat dengan bentuk yang tepat</h2>
+    <p class="lede">Isi titik-titik menggunakan bentuk Present Perfect yang benar dari kata kerja dalam kurung, lalu tekan "Periksa" untuk umpan balik langsung.</p>
+    <div id="practiceWrap"></div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="kuis">
+  <div class="wrap">
+    <div class="section-label">06 · Evaluasi &amp; Umpan Balik</div>
+    <h2 class="section-title">Kuis Laboratorium Waktu — 10 Soal</h2>
+    <p class="lede">Soal terdiri dari berbagai mode: pilihan ganda, benar/salah, isian, seret-lepas, mencocokkan, dan mengurutkan. Skormu akan muncul di akhir sesi.</p>
+
+    <div class="quiz-shell">
+      <div class="quiz-top">
+        <span class="quiz-progress-text" id="quizProgressText">Soal 1 dari 10</span>
+        <span class="qtype-tag" id="quizTypeTag">Pilihan Ganda</span>
+      </div>
+      <div class="quiz-bar"><div class="quiz-bar-fill" id="quizBarFill"></div></div>
+
+      <div id="quizBody"></div>
+
+      <div class="quiz-nav">
+        <button class="small-btn" id="quizPrevBtn" onclick="quizPrev()">← Kembali</button>
+        <button class="btn btn-primary" id="quizNextBtn" onclick="quizNext()">Lanjut →</button>
+      </div>
+
+      <div class="quiz-result" id="quizResult">
+        <div class="score-ring">
+          <svg width="150" height="150" viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="65" stroke="#EDE6D3" stroke-width="14" fill="none"/>
+            <circle cx="75" cy="75" r="65" stroke="#D4A24E" stroke-width="14" fill="none" stroke-linecap="round"
+              id="scoreCircle" stroke-dasharray="408" stroke-dashoffset="408"/>
+          </svg>
+          <div class="score-text" id="scoreText">0/10</div>
+        </div>
+        <h3 id="resultTitle" style="font-size:22px; margin-bottom:8px;">Kerja bagus!</h3>
+        <p class="lede" style="margin:0 auto 20px;" id="resultMsg">Kamu sudah memahami dasar Present Perfect Tense.</p>
+        <button class="btn btn-ghost" onclick="restartQuiz()">Ulangi Kuis</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KESIMPULAN / REFLEKSI ============ -->
+<section id="simpulan" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="section-label">07 · Kesimpulan &amp; Refleksi</div>
+    <h2 class="section-title">Menutup eksperimen hari ini</h2>
+
+    <div class="summary-cols">
+      <div class="summary-card">
+        <h3>Ringkasan Poin Penting</h3>
+        <ul>
+          <li>Rumus: S + have/has + Verb 3 (Past Participle).</li>
+          <li><em>Has</em> untuk he/she/it, <em>have</em> untuk subjek lainnya.</li>
+          <li>Digunakan untuk pengalaman hidup, aksi baru selesai, atau kejadian yang masih berpengaruh sekarang.</li>
+          <li>Kata sinyal: already, just, yet, ever, never, since, for.</li>
+          <li><em>Since</em> + titik waktu, <em>for</em> + durasi waktu.</li>
+        </ul>
+      </div>
+      <div class="summary-card">
+        <h3>Dimensi Profil Lulusan yang Kamu Latih</h3>
+        <ul>
+          <li><strong>Penalaran Kritis</strong> — menganalisis pola kalimat dan memilih bentuk yang tepat.</li>
+          <li><strong>Kolaborasi</strong> — mendiskusikan jawaban dengan teman saat latihan terbimbing.</li>
+          <li><strong>Kemandirian</strong> — menyelesaikan simulasi dan kuis secara mandiri dengan refleksi diri.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="concept-map">
+      <h3 style="font-size:15px; color:var(--teal); margin-bottom:14px;">Peta Konsep Visual</h3>
+      <svg viewBox="0 0 800 340" style="width:100%; height:auto;">
+        <line x1="400" y1="170" x2="180" y2="60" stroke="#D4A24E" stroke-width="2"/>
+        <line x1="400" y1="170" x2="620" y2="60" stroke="#D4A24E" stroke-width="2"/>
+        <line x1="400" y1="170" x2="180" y2="280" stroke="#D4A24E" stroke-width="2"/>
+        <line x1="400" y1="170" x2="620" y2="280" stroke="#D4A24E" stroke-width="2"/>
+
+        <circle cx="400" cy="170" r="70" fill="#1B4B43"/>
+        <text x="400" y="165" text-anchor="middle" fill="#F6F1E4" font-family="Fraunces" font-weight="700" font-size="15">Present</text>
+        <text x="400" y="184" text-anchor="middle" fill="#F6F1E4" font-family="Fraunces" font-weight="700" font-size="15">Perfect</text>
+
+        <rect x="100" y="26" width="160" height="68" rx="14" fill="#fff" stroke="#EDE6D3" stroke-width="2"/>
+        <text x="180" y="52" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" fill="#1B4B43">Rumus</text>
+        <text x="180" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="#4A5A56">S+have/has+V3</text>
+
+        <rect x="540" y="26" width="160" height="68" rx="14" fill="#fff" stroke="#EDE6D3" stroke-width="2"/>
+        <text x="620" y="52" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" fill="#1B4B43">Kata Sinyal</text>
+        <text x="620" y="70" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#4A5A56">already · just · yet</text>
+
+        <rect x="100" y="246" width="160" height="68" rx="14" fill="#fff" stroke="#EDE6D3" stroke-width="2"/>
+        <text x="180" y="272" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" fill="#1B4B43">Fungsi</text>
+        <text x="180" y="290" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#4A5A56">pengalaman hidup</text>
+
+        <rect x="540" y="246" width="160" height="68" rx="14" fill="#fff" stroke="#EDE6D3" stroke-width="2"/>
+        <text x="620" y="272" text-anchor="middle" font-family="IBM Plex Mono" font-size="11.5" font-weight="700" fill="#1B4B43">Durasi</text>
+        <text x="620" y="290" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#4A5A56">since / for</text>
+      </svg>
+    </div>
+
+    <div class="lab-panel" style="margin-top:26px;">
+      <h3 style="font-size:16px; color:var(--teal); margin-bottom:6px;">Jurnal Refleksi Belajar</h3>
+      <p class="lede" style="margin-bottom:0;">Nilai pemahamanmu sendiri (1 = belum paham, 5 = sangat paham), lalu tuliskan refleksimu.</p>
+      <div class="self-assess">
+        <div class="sa-row"><span>Memahami rumus Present Perfect</span><div class="sa-scale" data-q="1">
+          <button class="sa-dot" onclick="setSA(1,1)">1</button><button class="sa-dot" onclick="setSA(1,2)">2</button><button class="sa-dot" onclick="setSA(1,3)">3</button><button class="sa-dot" onclick="setSA(1,4)">4</button><button class="sa-dot" onclick="setSA(1,5)">5</button>
+        </div></div>
+        <div class="sa-row"><span>Mampu menyusun kalimat sendiri</span><div class="sa-scale" data-q="2">
+          <button class="sa-dot" onclick="setSA(2,1)">1</button><button class="sa-dot" onclick="setSA(2,2)">2</button><button class="sa-dot" onclick="setSA(2,3)">3</button><button class="sa-dot" onclick="setSA(2,4)">4</button><button class="sa-dot" onclick="setSA(2,5)">5</button>
+        </div></div>
+        <div class="sa-row"><span>Percaya diri menggunakan dalam percakapan</span><div class="sa-scale" data-q="3">
+          <button class="sa-dot" onclick="setSA(3,1)">1</button><button class="sa-dot" onclick="setSA(3,2)">2</button><button class="sa-dot" onclick="setSA(3,3)">3</button><button class="sa-dot" onclick="setSA(3,4)">4</button><button class="sa-dot" onclick="setSA(3,5)">5</button>
+        </div></div>
+      </div>
+      <div style="margin-top:18px;">
+        <label style="font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--teal-light); font-weight:600; display:block; margin-bottom:8px;">Apa yang paling menantang bagimu hari ini? Mengapa?</label>
+        <textarea placeholder="Tulis refleksimu di sini..."></textarea>
+      </div>
+    </div>
+
+    <div class="next-card">
+      <div>
+        <h3>Lanjutkan ke Present Perfect Continuous</h3>
+        <p>Setelah menguasai jembatan dasar ini, kamu siap menjelajahi bagaimana sebuah aksi bisa "masih berlangsung" hingga sekarang — materi lanjutan bersama Pak Ulum.</p>
+      </div>
+      <button class="btn btn-brass" onclick="alert('Materi lanjutan akan dibagikan oleh guru pada pertemuan berikutnya.')">Materi Berikutnya →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="school">SMP Negeri 1 Dlingo</div>
+      <div class="meta">Kapanewon Dlingo, Kabupaten Bantul, Daerah Istimewa Yogyakarta<br>Media Pembelajaran Interaktif — Bahasa Inggris Kelas 9</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="meta">Disusun oleh<br><strong style="color:#F6F1E4;">Bustanul Ulum, M.Pd.</strong></div>
+      <div class="foot-badge" style="margin-top:8px;">Semester 1 · Tahun Pelajaran 2026/2027</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ SCROLL PROGRESS + NAV ACTIVE ============ */
+const progressEl = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progressEl.style.width = scrolled + '%';
+});
+
+const navLinks = document.querySelectorAll('#mainNav a');
+const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href')));
+window.addEventListener('scroll', () => {
+  let idx = 0;
+  sections.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < 140) idx = i; });
+  navLinks.forEach((a,i) => a.classList.toggle('active', i===idx));
+});
+
+/* ============ VIALS ============ */
+const vialData = {
+  already: {label:"already", desc:"<b>Already</b> menunjukkan sesuatu terjadi lebih cepat dari perkiraan, biasanya di kalimat positif.", ex:"I have already finished my English homework."},
+  just: {label:"just", desc:"<b>Just</b> menunjukkan aksi baru saja selesai, beberapa saat yang lalu.", ex:"She has just arrived at Hutan Pinus Mangunan."},
+  yet: {label:"yet", desc:"<b>Yet</b> dipakai di kalimat negatif atau tanya, biasanya di akhir kalimat.", ex:"They haven't visited the batik workshop yet."},
+  since: {label:"since", desc:"<b>Since</b> diikuti oleh titik waktu tertentu (kapan sesuatu dimulai).", ex:"He has lived in Dlingo since 2015."},
+  for: {label:"for", desc:"<b>For</b> diikuti oleh durasi atau lamanya waktu.", ex:"We have studied English for three years."},
+  ever: {label:"ever / never", desc:"<b>Ever</b> dipakai dalam pertanyaan tentang pengalaman; <b>never</b> berarti tidak pernah sama sekali.", ex:"Have you ever tried making batik? — I have never tried it."}
+};
+document.querySelectorAll('.vial').forEach(v => {
+  v.addEventListener('click', () => {
+    const key = v.dataset.vial;
+    const d = vialData[key];
+    const detail = document.getElementById('vialDetail');
+    detail.innerHTML = d.desc + '<br><span class="mono" style="color:var(--teal); font-weight:700;">"' + d.ex + '"</span>';
+    detail.classList.add('show');
+  });
+});
+
+/* ============ LAB SIMULATION ============ */
+const challenges = [
+  'Buatlah kalimat yang bermakna <strong>&quot;Rina sudah mengunjungi Malioboro.&quot;</strong>',
+  'Buatlah kalimat yang bermakna <strong>&quot;Mereka baru saja mencoba membatik.&quot;</strong>',
+  'Buatlah kalimat yang bermakna <strong>&quot;Dia belum menyelesaikan pekerjaan rumahnya.&quot;</strong>',
+  'Buatlah kalimat yang bermakna <strong>&quot;Kami sudah tinggal di Dlingo sejak 2015.&quot;</strong>',
+  'Buatlah kalimat yang bermakna <strong>&quot;Saya belum pernah menonton film itu.&quot;</strong>'
+];
+const challengeAnswers = [
+  {subj:"She", verb:"visited", obj:"Malioboro", signal:"already"},
+  {subj:"They", verb:"tried", obj:"the batik pattern", signal:"just"},
+  {subj:"She", verb:"finished", obj:"her homework", signal:"yet"},
+  {subj:"We", verb:"visited", obj:"Malioboro", signal:"since 2023"},
+  {subj:"I", verb:"seen", obj:"that movie", signal:""}
+];
+let challengeIdx = 0;
+
+function buildSentence(){
+  const subj = document.getElementById('subjSel').value;
+  const verbOpt = document.getElementById('verbSel');
+  const verb = verbOpt.value;
+  const obj = document.getElementById('objSel').value;
+  const signal = document.getElementById('signalSel').value;
+  const aux = (subj === "He" || subj === "She" || subj === "It") ? "has" : "have";
+  let sentence;
+  if (signal === "yet") {
+    sentence = subj + " " + aux + "n't " + verb + " " + obj + " yet.";
+  } else if (signal === "already" || signal === "just") {
+    sentence = subj + " " + aux + " " + signal + " " + verb + " " + obj + ".";
+  } else if (signal.startsWith("since") || signal.startsWith("for")) {
+    sentence = subj + " " + aux + " " + verb + " " + obj + " " + signal + ".";
+  } else {
+    sentence = subj + " " + aux + " " + verb + " " + obj + ".";
+  }
+  document.getElementById('sentenceOutput').textContent = sentence;
+}
+['subjSel','verbSel','objSel','signalSel'].forEach(id => {
+  document.getElementById(id).addEventListener('change', buildSentence);
+});
+buildSentence();
+
+function testBridge(){
+  const subj = document.getElementById('subjSel').value;
+  const verb = document.getElementById('verbSel').value;
+  const obj = document.getElementById('objSel').value;
+  const signal = document.getElementById('signalSel').value;
+  const target = challengeAnswers[challengeIdx];
+  const fb = document.getElementById('labFeedback');
+  const ok = subj === target.subj && verb === target.verb && obj === target.obj && signal === target.signal;
+  if (ok){
+    fb.textContent = "✓ Jembatanmu kokoh! Kalimat sudah sesuai dengan tantangan.";
+    fb.className = "feedback-msg ok";
+  } else {
+    fb.textContent = "✗ Jembatan belum tersambung sempurna. Periksa kembali subjek, kata kerja, objek, dan kata sinyalnya.";
+    fb.className = "feedback-msg no";
+  }
+}
+function nextChallenge(){
+  challengeIdx = (challengeIdx + 1) % challenges.length;
+  document.getElementById('challengeBox').innerHTML = "Tantangan #" + (challengeIdx+1) + ": " + challenges[challengeIdx];
+  document.getElementById('labFeedback').className = "feedback-msg";
+}
+
+/* ============ GUIDED PRACTICE ============ */
+const practiceData = [
+  {text:"Sari ___ (visit) Bukit Panguk Kediwung twice this year.", answer:"has visited", explain:"Subjek 'Sari' = orang ketiga tunggal → gunakan <b>has</b> + visited (V3)."},
+  {text:"We ___ (not, finish) the batik project yet.", answer:"have not finished", explain:"Subjek 'We' → <b>have</b> + not + finished, dan 'yet' menandakan kalimat negatif."},
+  {text:"___ you ever ___ (try) making dodol from Bantul?", answer:"have you ever tried", explain:"Kalimat tanya: Have + subjek + ever + V3."},
+  {text:"My grandfather ___ (live) in Dlingo since 1990.", answer:"has lived", explain:"'Since 1990' menandakan titik waktu mulai → has + lived."},
+  {text:"They ___ just ___ (arrive) at Hutan Pinus Mangunan.", answer:"have just arrived", explain:"'Just' menunjukkan aksi baru selesai → have + just + arrived."}
+];
+const practiceWrap = document.getElementById('practiceWrap');
+practiceData.forEach((p, i) => {
+  const div = document.createElement('div');
+  div.className = 'practice-item';
+  div.innerHTML = `
+    <div class="ptxt">${i+1}. ${p.text.replace('___','<input type="text" id="pinput${i}" placeholder="jawaban...">')}</div>
+    <div class="check-row">
+      <button class="small-btn" onclick="checkPractice(${i})">Periksa</button>
+      <span id="pstatus${i}" style="font-size:13.5px; font-weight:700;"></span>
+    </div>
+    <div class="explain" id="pexplain${i}">${p.explain}</div>
+  `;
+  practiceWrap.appendChild(div);
+});
+function checkPractice(i){
+  const input = document.getElementById('pinput'+i);
+  const status = document.getElementById('pstatus'+i);
+  const explain = document.getElementById('pexplain'+i);
+  const userVal = (input.value || '').trim().toLowerCase().replace(/\\s+/g,' ');
+  const correct = practiceData[i].answer.toLowerCase();
+  if (userVal === correct){
+    status.textContent = '✓ Benar!';
+    status.style.color = 'var(--good)';
+  } else {
+    status.textContent = '✗ Coba lagi — lihat penjelasan di bawah.';
+    status.style.color = 'var(--coral)';
+  }
+  explain.classList.add('show');
+}
+
+/* ============ QUIZ ============ */
+const quiz = [
+  {
+    type:'mc', tag:'Pilihan Ganda',
+    q:"Choose the correct sentence.",
+    options:["She have visited Malioboro already.","She has visited Malioboro already.","She has visit Malioboro already.","She having visited Malioboro already."],
+    correct:1
+  },
+  {
+    type:'tf', tag:'Benar / Salah',
+    q:"'Has' digunakan untuk subjek I, You, We, They.",
+    options:["Benar","Salah"],
+    correct:1
+  },
+  {
+    type:'fill', tag:'Isian',
+    q:"Lengkapi: We ___ (finish) our homework already. (gunakan bentuk have/has + V3)",
+    answer:"have finished"
+  },
+  {
+    type:'drag', tag:'Seret Kata',
+    q:"Susun kata-kata berikut menjadi kalimat Present Perfect yang benar.",
+    words:["visited","has","Borobudur","She","Temple"],
+    correctOrder:["She","has","visited","Borobudur","Temple"]
+  },
+  {
+    type:'match', tag:'Mencocokkan',
+    q:"Cocokkan kata kerja dasar dengan bentuk Past Participle (V3) yang tepat.",
+    pairs:[["go","gone"],["eat","eaten"],["write","written"],["see","seen"]]
+  },
+  {
+    type:'mc', tag:'Pilihan Ganda',
+    q:"'He has lived in Dlingo ___ ten years.' Pilih kata sinyal yang tepat.",
+    options:["since","for","yet","already"],
+    correct:1
+  },
+  {
+    type:'fill', tag:'Isian',
+    q:"Lengkapi: I ___ (never, try) making batik before.",
+    answer:"have never tried"
+  },
+  {
+    type:'tf', tag:'Benar / Salah',
+    q:"'Yet' biasanya diletakkan di awal kalimat positif Present Perfect.",
+    options:["Benar","Salah"],
+    correct:1
+  },
+  {
+    type:'seq', tag:'Urutkan Dialog',
+    q:"Urutkan potongan dialog berikut agar menjadi percakapan yang logis.",
+    items:[
+      "Dimas: Have you ever visited the pine forest lookout tower?",
+      "Sari: Yes, I have already climbed it twice this year.",
+      "Dimas: Wow, I haven't visited it yet.",
+      "Sari: You should go! They have just built a new photo spot."
+    ],
+    correctOrder:[0,1,2,3]
+  },
+  {
+    type:'mc', tag:'Pilihan Ganda',
+    q:"Manakah kalimat yang menyatakan pengalaman hidup (life experience) dengan benar?",
+    options:["I have ever never been to Yogyakarta.","I have never been to Yogyakarta.","I never have been to Yogyakarta yet.","I have been never to Yogyakarta."],
+    correct:1
+  }
+];
+let quizIdx = 0;
+let quizAnswers = new Array(quiz.length).fill(null);
+let quizChecked = new Array(quiz.length).fill(false);
+let quizScore = 0;
+
+function renderQuiz(){
+  const q = quiz[quizIdx];
+  document.getElementById('quizProgressText').textContent = 'Soal ' + (quizIdx+1) + ' dari ' + quiz.length;
+  document.getElementById('quizTypeTag').textContent = q.tag;
+  document.getElementById('quizBarFill').style.width = ((quizIdx)/quiz.length*100) + '%';
+  document.getElementById('quizPrevBtn').style.visibility = quizIdx===0 ? 'hidden' : 'visible';
+  document.getElementById('quizNextBtn').textContent = quizIdx === quiz.length-1 ? 'Selesai ✓' : 'Lanjut →';
+
+  const body = document.getElementById('quizBody');
+  let html = '<div class="quiz-q">' + q.q + '</div>';
+
+  if (q.type === 'mc' || q.type === 'tf'){
+    html += '<div class="opt-list">';
+    q.options.forEach((opt,i) => {
+      const letter = String.fromCharCode(65+i);
+      html += `<div class="opt" data-i="${i}" onclick="selectOpt(${i})"><span class="opt-letter">${letter}</span>${opt}</div>`;
+    });
+    html += '</div>';
+  } else if (q.type === 'fill'){
+    html += `<input type="text" id="fillInput" placeholder="Ketik jawabanmu..." style="max-width:340px;" oninput="quizAnswers[quizIdx]=this.value">`;
+  } else if (q.type === 'drag'){
+    html += '<div class="drop-zone" id="dropZone"></div>';
+    html += '<div class="drag-words" id="dragWords"></div>';
+  } else if (q.type === 'match'){
+    html += '<div class="match-grid"><div class="match-col" id="matchLeft"></div><div class="match-col" id="matchRight"></div></div>';
+  } else if (q.type === 'seq'){
+    html += '<div class="seq-list" id="seqList"></div>';
+  }
+  body.innerHTML = html;
+
+  if (q.type === 'mc' || q.type === 'tf'){
+    if (quizAnswers[quizIdx] !== null){
+      document.querySelectorAll('.opt')[quizAnswers[quizIdx]].classList.add('selected');
+    }
+    if (quizChecked[quizIdx]) showMcFeedback();
+  }
+  if (q.type === 'fill'){
+    document.getElementById('fillInput').value = quizAnswers[quizIdx] || '';
+  }
+  if (q.type === 'drag') setupDrag(q);
+  if (q.type === 'match') setupMatch(q);
+  if (q.type === 'seq') setupSeq(q);
+}
+
+function selectOpt(i){
+  const q = quiz[quizIdx];
+  if (quizChecked[quizIdx]) return;
+  quizAnswers[quizIdx] = i;
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.opt')[i].classList.add('selected');
+}
+function showMcFeedback(){
+  const q = quiz[quizIdx];
+  document.querySelectorAll('.opt').forEach((o,i) => {
+    o.style.pointerEvents = 'none';
+    if (i === q.correct) o.classList.add('correct');
+    else if (i === quizAnswers[quizIdx]) o.classList.add('wrong');
+  });
+}
+
+/* Drag & drop word order */
+function setupDrag(q){
+  const shuffled = [...q.words].sort(() => Math.random()-0.5);
+  const dragWords = document.getElementById('dragWords');
+  const dropZone = document.getElementById('dropZone');
+  let placed = quizAnswers[quizIdx] ? [...quizAnswers[quizIdx]] : [];
+
+  function renderDrag(){
+    dragWords.innerHTML = '';
+    shuffled.forEach((w) => {
+      const used = placed.includes(w) && placed.filter(x=>x===w).length <= placed.filter(x=>x===w).length && countUsed(w) > 0;
+      const span = document.createElement('span');
+      span.className = 'drag-word' + (isWordFullyUsed(w) ? ' used' : '');
+      span.textContent = w;
+      span.draggable = true;
+      span.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', w); });
+      span.addEventListener('click', () => { if(!isWordFullyUsed(w)){ placed.push(w); quizAnswers[quizIdx]=placed; renderAll(); } });
+      dragWords.appendChild(span);
+    });
+  }
+  function countAvailable(w){ return shuffled.filter(x=>x===w).length; }
+  function countUsedIn(w){ return placed.filter(x=>x===w).length; }
+  function isWordFullyUsed(w){ return countUsedIn(w) >= countAvailable(w); }
+  function countUsed(w){ return countUsedIn(w); }
+
+  function renderDrop(){
+    dropZone.innerHTML = '';
+    placed.forEach((w, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'drop-word';
+      chip.innerHTML = w + ' <button onclick="event.stopPropagation()">×</button>';
+      chip.querySelector('button').addEventListener('click', () => { placed.splice(idx,1); quizAnswers[quizIdx]=placed; renderAll(); });
+      dropZone.appendChild(chip);
+    });
+  }
+  function renderAll(){ renderDrag(); renderDrop(); }
+
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault(); dropZone.classList.remove('dragover');
+    const w = e.dataTransfer.getData('text/plain');
+    if (!isWordFullyUsed(w)) { placed.push(w); quizAnswers[quizIdx]=placed; renderAll(); }
+  });
+  renderAll();
+}
+
+/* Matching */
+function setupMatch(q){
+  const left = document.getElementById('matchLeft');
+  const right = document.getElementById('matchRight');
+  const state = quizAnswers[quizIdx] || {matched:[], pickedLeft:null};
+  quizAnswers[quizIdx] = state;
+  const leftWords = q.pairs.map(p=>p[0]);
+  const rightWords = [...q.pairs.map(p=>p[1])].sort(() => Math.random()-0.5);
+
+  function render(){
+    left.innerHTML = '';
+    leftWords.forEach(w => {
+      const el = document.createElement('div');
+      el.className = 'match-item' + (state.matched.includes(w) ? ' matched' : '') + (state.pickedLeft===w ? ' picked' : '');
+      el.textContent = w;
+      if (!state.matched.includes(w)){
+        el.addEventListener('click', () => { state.pickedLeft = w; render(); });
+      }
+      left.appendChild(el);
+    });
+    right.innerHTML = '';
+    rightWords.forEach(w => {
+      const pairMatch = q.pairs.find(p => p[1]===w);
+      const isMatched = pairMatch && state.matched.includes(pairMatch[0]);
+      const el = document.createElement('div');
+      el.className = 'match-item' + (isMatched ? ' matched' : '');
+      el.textContent = w;
+      if (!isMatched){
+        el.addEventListener('click', () => {
+          if (!state.pickedLeft) return;
+          const correctPair = q.pairs.find(p => p[0]===state.pickedLeft);
+          if (correctPair && correctPair[1] === w){
+            state.matched.push(state.pickedLeft);
+            state.pickedLeft = null;
+            render();
+          } else {
+            el.classList.add('wrongflash');
+            setTimeout(()=> el.classList.remove('wrongflash'), 500);
+          }
+        });
+      }
+      right.appendChild(el);
+    });
+  }
+  render();
+}
+
+/* Sequencing via up/down buttons (touch-friendly, simpler than native drag) */
+function setupSeq(q){
+  const list = document.getElementById('seqList');
+  let order = quizAnswers[quizIdx] || [...q.items.keys()].sort(() => Math.random()-0.5);
+  quizAnswers[quizIdx] = order;
+  function render(){
+    list.innerHTML = '';
+    order.forEach((itemIdx, pos) => {
+      const el = document.createElement('div');
+      el.className = 'seq-item';
+      el.innerHTML = `<span class="seq-handle">${pos+1}</span><span>${q.items[itemIdx]}</span>
+        <span style="margin-left:auto; display:flex; gap:6px;">
+          <button class="small-btn" style="padding:4px 10px;" ${pos===0?'disabled':''} onclick="moveSeq(${pos},-1)">↑</button>
+          <button class="small-btn" style="padding:4px 10px;" ${pos===order.length-1?'disabled':''} onclick="moveSeq(${pos},1)">↓</button>
+        </span>`;
+      list.appendChild(el);
+    });
+  }
+  window.moveSeq = function(pos, dir){
+    const newPos = pos+dir;
+    if (newPos<0 || newPos>=order.length) return;
+    [order[pos], order[newPos]] = [order[newPos], order[pos]];
+    quizAnswers[quizIdx] = order;
+    render();
+  };
+  render();
+}
+
+function isAnswered(){
+  const q = quiz[quizIdx];
+  const a = quizAnswers[quizIdx];
+  if (q.type==='mc' || q.type==='tf') return a !== null && a !== undefined;
+  if (q.type==='fill') return a && a.trim().length>0;
+  if (q.type==='drag') return a && a.length === q.correctOrder.length;
+  if (q.type==='match') return a && a.matched && a.matched.length === q.pairs.length;
+  if (q.type==='seq') return true;
+  return false;
+}
+
+function gradeCurrent(){
+  const q = quiz[quizIdx];
+  const a = quizAnswers[quizIdx];
+  if (quizChecked[quizIdx]) return null;
+  let correct = false;
+  if (q.type==='mc' || q.type==='tf'){ correct = a === q.correct; }
+  else if (q.type==='fill'){ correct = (a||'').trim().toLowerCase().replace(/\\s+/g,' ') === q.answer.toLowerCase(); }
+  else if (q.type==='drag'){ correct = JSON.stringify(a) === JSON.stringify(q.correctOrder); }
+  else if (q.type==='match'){ correct = a.matched.length === q.pairs.length; }
+  else if (q.type==='seq'){ correct = JSON.stringify(a) === JSON.stringify(q.correctOrder); }
+  quizChecked[quizIdx] = true;
+  if (correct) quizScore++;
+  return correct;
+}
+
+function quizNext(){
+  if (!isAnswered()){
+    alert('Silakan jawab dulu sebelum melanjutkan.');
+    return;
+  }
+  if (!quizChecked[quizIdx]){
+    gradeCurrent();
+    if (quiz[quizIdx].type==='mc' || quiz[quizIdx].type==='tf') showMcFeedback();
+  }
+  if (quizIdx === quiz.length-1){
+    finishQuiz();
+    return;
+  }
+  quizIdx++;
+  renderQuiz();
+}
+function quizPrev(){
+  if (quizIdx===0) return;
+  quizIdx--;
+  renderQuiz();
+}
+function finishQuiz(){
+  document.querySelector('.quiz-shell').querySelectorAll(':scope > .quiz-top, :scope > .quiz-bar, #quizBody, .quiz-nav').forEach(el => el.style.display='none');
+  const result = document.getElementById('quizResult');
+  result.classList.add('show');
+  const pct = quizScore/quiz.length;
+  document.getElementById('scoreText').textContent = quizScore + '/' + quiz.length;
+  const circumference = 2*Math.PI*65;
+  document.getElementById('scoreCircle').setAttribute('stroke-dasharray', circumference);
+  document.getElementById('scoreCircle').setAttribute('stroke-dashoffset', circumference*(1-pct));
+  let title, msg;
+  if (pct >= 0.8){ title='Luar biasa! 🎉'; msg='Kamu sudah menguasai Present Perfect Tense dengan sangat baik. Siap melangkah ke materi berikutnya!'; }
+  else if (pct >= 0.5){ title='Kerja bagus!'; msg='Pemahamanmu sudah cukup baik. Coba ulangi bagian yang masih keliru untuk memperkuat ingatanmu.'; }
+  else { title='Terus berlatih!'; msg='Jangan menyerah — kembali ke bagian Materi dan Latihan Terbimbing, lalu coba kuis ini lagi.'; }
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultMsg').textContent = msg;
+}
+function restartQuiz(){
+  quizIdx = 0;
+  quizAnswers = new Array(quiz.length).fill(null);
+  quizChecked = new Array(quiz.length).fill(false);
+  quizScore = 0;
+  document.querySelector('.quiz-shell').querySelectorAll(':scope > .quiz-top, :scope > .quiz-bar, #quizBody, .quiz-nav').forEach(el => el.style.display='');
+  document.getElementById('quizResult').classList.remove('show');
+  renderQuiz();
+}
+renderQuiz();
+
+/* ============ SELF ASSESSMENT ============ */
+const saState = {1:0,2:0,3:0};
+function setSA(q, val){
+  saState[q] = val;
+  const row = document.querySelector(`.sa-scale[data-q="${q}"]`);
+  row.querySelectorAll('.sa-dot').forEach((d,i) => d.classList.toggle('active', i < val));
+}
+</script>
+</body>
+</html>
